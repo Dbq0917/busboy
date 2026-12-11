@@ -142,7 +142,9 @@ http.createServer((req, res) => {
 
     * **defCharset** - _string_ - Default character set to use when one isn't defined. **Default:** `'utf8'`.
 
-    * **defParamCharset** - _string_ - For multipart forms, the default character set to use for values of part header parameters (e.g. filename) that are not extended parameters (that contain an explicit charset). **Default:** `'latin1'`.
+    * **defParamCharset** - _string_ - For multipart forms, the default character set to use for values of part header parameters (e.g. filename) that are not extended parameters (that contain an explicit charset). **Default:** `'utf8'`. Pass `'latin1'` to restore the legacy RFC 2231 behavior.
+
+    * **idleTimeout** - _integer_ - For multipart forms, the maximum number of milliseconds to wait between incoming chunks before failing the form with an `'Idle form data timeout'` error. This is an _inactivity_ timeout, so slow but continuously streaming uploads are never interrupted. **Default:** `2500`. Set to `0` (or a non-positive value) to disable.
 
     * **preservePath** - _boolean_ - If paths in filenames from file parts in a `'multipart/form-data'` request shall be preserved. **Default:** `false`.
 
@@ -184,6 +186,8 @@ This function can throw exceptions if there is something wrong with the values i
     * `nameTruncated` - _boolean_ - Whether `name` was truncated or not (due to a configured `limits.fieldNameSize` limit)
 
     * `valueTruncated` - _boolean_ - Whether `value` was truncated or not (due to a configured `limits.fieldSize` limit)
+
+    * `truncatedBytes` - _integer_ - (non-enumerable) Number of bytes dropped because a field value/name limit was reached. Always `0` when nothing was truncated so truncation is never silent.
 
     * `encoding` - _string_ - The field's `'Content-Transfer-Encoding'` value.
 
